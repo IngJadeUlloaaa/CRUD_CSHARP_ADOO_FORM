@@ -67,4 +67,55 @@ BEGIN
     END CATCH
 END
 
-select * from Users
+-- ============ UPDATE ==============
+CREATE PROCEDURE SP_UpdateUsers(
+    @id INT,
+    @Nickname VARCHAR(50),
+    @Passwd NVARCHAR(50)
+)
+AS
+BEGIN
+    BEGIN TRY
+        DECLARE @SecretPhrase VARCHAR(100) = 'HalaMadrid'
+        UPDATE Users
+        SET
+            Nickname = @Nickname,
+            Passwd = ENCRYPTBYPASSPHRASE(@SecretPhrase, @Passwd)
+        WHERE id = @id
+    END TRY
+    BEGIN CATCH
+        DECLARE @ErrorMessage NVARCHAR(4000);
+        DECLARE @ErrorSeverity INT;
+        DECLARE @ErrorState INT;
+
+        SET @ErrorMessage = ERROR_MESSAGE();
+        SET @ErrorSeverity = ERROR_SEVERITY();
+        SET @ErrorState = ERROR_STATE();
+
+        RAISERROR(@ErrorMessage, @ErrorSeverity, @ErrorState)
+    END CATCH
+END
+
+-- ============ DELETE ==============
+CREATE PROCEDURE SP_DeleteUsers(
+    @id INT
+)
+AS
+BEGIN
+    BEGIN TRY
+        DELETE FROM Users WHERE id = @id;
+    END TRY
+    BEGIN CATCH
+        DECLARE @ErrorMessage NVARCHAR(4000);
+        DECLARE @ErrorSeverity INT;
+        DECLARE @ErrorState INT;
+
+        SET @ErrorMessage = ERROR_MESSAGE();
+        SET @ErrorSeverity = ERROR_SEVERITY();
+        SET @ErrorState = ERROR_STATE();
+
+        RAISERROR(@ErrorMessage, @ErrorSeverity, @ErrorState)
+    END CATCH
+END
+
+select * from Users;

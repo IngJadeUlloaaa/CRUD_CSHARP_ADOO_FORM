@@ -66,9 +66,13 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Controllers\UserControllers.cs" />
+    <Compile Include="Controllers\UserDeleteController.cs" />
     <Compile Include="Controllers\UserInsertController.cs" />
+    <Compile Include="Controllers\UserUpdateController.cs" />
+    <Compile Include="Models\UserDeleteModel.cs" />
     <Compile Include="Models\UserInsertModels.cs" />
     <Compile Include="Models\UserModels.cs" />
+    <Compile Include="Models\UserUpdateModel.cs" />
     <Compile Include="Views\Form1.cs">
       <SubType>Form</SubType>
     </Compile>
